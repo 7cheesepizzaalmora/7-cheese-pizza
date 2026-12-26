@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="cLV856qauF7cBzu4Qww0jXyGGPiDv2F72cKNNRfkQ9Y" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e51b23">
+<meta name="description" content="Order delicious pizzas, burgers, pasta, wraps and more from 7 Cheese Pizza, Almora.">
+<title>7 Cheese Pizza Almora | Order Online</title>
+<style>
+:root{--red:#e51b23;--yellow:#ffd400;--ink:#171717;--cream:#fff9e8;--green:#087b36;--muted:#6b6258}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#171717,#47090b);color:#fff;text-align:center;padding:22px 14px 18px;border-bottom:6px solid var(--yellow)}
+.brand{font-size:clamp(29px,8vw,46px);font-weight:1000;line-height:1;color:var(--yellow);text-shadow:2px 3px 0 var(--red)}
+.sub{font-weight:900;letter-spacing:4px;margin-top:8px}.tag{font-weight:700;margin:9px auto 0;color:#fff}
+main{max-width:900px;margin:auto;padding:14px 13px 100px}
+.hero{border:3px solid var(--red);border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 5px 0 #f0c900}.hero img{display:block;width:100%;height:auto}
+.pillrow{position:sticky;top:0;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:10px 10px;background:#171717;border-bottom:3px solid var(--yellow);scrollbar-width:none;box-shadow:0 3px 10px #0002}.pillrow a{flex:0 0 auto;white-space:nowrap;text-decoration:none;background:#fff;border:1px solid #e4c84c;border-radius:10px;padding:10px 12px;color:#241b00;font-weight:900;font-size:13px}.pillrow a:first-child{background:var(--green);color:#fff;border-color:#045526}.pillrow a:last-child{background:var(--yellow);color:#171717}
+.section-title{font-size:23px;margin:23px 2px 12px}.subnote{font-size:13px;color:var(--muted);margin:-5px 2px 12px}
+.categorybar{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.cat{border:1px solid #d8cda9;border-radius:30px;background:#fff;padding:9px 13px;font-weight:800;white-space:nowrap;cursor:pointer}.cat.active{background:var(--red);color:#fff;border-color:var(--red)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product{background:#fff;border:1px solid #e8dcae;border-radius:14px;padding:12px;box-shadow:0 2px 0 #eee1b3;display:flex;flex-direction:column;gap:7px;min-width:0}
+.product-photo{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:10px;display:block;background:#f4ead2}.product h3{font-size:15px;margin:0;line-height:1.25}.product small{color:var(--muted);font-size:11px;line-height:1.3}.price{font-weight:900;color:#b10e16;font-size:15px}.product-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+select,.qty-input,input,textarea{font:inherit;border:1px solid #d6cba8;border-radius:9px;padding:9px;background:#fff;min-width:0;width:100%}
+select{font-size:13px}.add{background:var(--red);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:900;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:11px 13px;border-radius:12px;text-decoration:none;font-weight:900;font-size:14px;color:#fff;background:var(--red);border:2px solid #a80d13;cursor:pointer}
+.btn.green{background:var(--green);border-color:#045526}.btn.yellow{background:var(--yellow);color:#171717;border-color:#d2a900}.btn.dark{background:#171717;border-color:#000}
+.btnrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cartbox,.checkout,.menucard{background:#fff;border:2px solid #171717;border-radius:15px;padding:14px;margin-top:16px}
+.cartline{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid #eee}.cartline:last-child{border:0}
+.cartline strong{font-size:14px}.cartline small{display:block;color:var(--muted);margin-top:3px}
+.stepper{display:flex;align-items:center;gap:8px}.stepper button{border:0;border-radius:8px;background:#ffe68a;padding:5px 10px;font-size:17px;font-weight:900}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:1000;padding-top:12px}
+.checkout label{display:block;font-size:13px;font-weight:800;margin:10px 0 5px}
+.checkout .hint{font-size:12px;color:var(--muted);line-height:1.45}
+.menuimage{width:100%;height:auto;display:block;border-radius:9px}.menucard{padding:9px}
+.offerimage{width:100%;height:auto;display:block;border-radius:9px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:3px solid #fff;box-shadow:0 2px 8px #0002}.featurebox{background:#fff;border:1px solid #e8dcae;border-radius:14px;padding:14px;margin-top:12px}.featurebox p{line-height:1.5;margin:7px 0}.info{background:#171717;color:#fff;border-radius:14px;padding:15px;line-height:1.65;margin-top:17px}.info a{color:#ffe36a}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#171717;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:9px;z-index:10;box-shadow:0 -3px 14px #0003}
+.bottomnav a{min-height:43px;border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:900;color:#171717;background:var(--yellow)}
+.bottomnav a:last-child{background:var(--green);color:white}
+footer{text-align:center;padding:18px 5px;color:#706858;font-size:12px}
+.hidden{display:none!important}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{max-height:540px;overflow:auto}.hero img{max-height:none}}
+@media(max-width:380px){.products{grid-template-columns:1fr}.btnrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">7 CHEESE PIZZA</div><div class="sub">ALMORA</div>
+ <div class="tag">Fresh Pizza • Great Offers • Good Times!</div>
+</header>
+<nav class="pillrow" aria-label="Quick links">
+  <a href="#order">🛒 Order Online</a><a href="#menu">🍕 Menu</a><a href="#offers">🎉 Offers</a><a href="#gallery">📸 Photos</a><a href="#party">🎂 Party Orders</a><a href="#contact">📍 Location</a><a href="#reviews">⭐ Reviews</a>
+ </nav>
+<main>
+ <section class="hero"><img src="offers-and-brand.png" alt="7 Cheese Pizza Almora offers and contact details"></section>
+
+ <h2 class="section-title" id="menu">🍕 Choose Your Food</h2>
+ <p class="subnote">Select a size where available, then tap Add. Your order total updates automatically. Photos are illustrative serving suggestions.</p>
+ <div class="categorybar" id="categories"></div>
+ <div class="products" id="products"></div>
+
+ <section id="order" class="cartbox">
+  <h2 style="margin:0 0 8px">🛒 Your Cart <span id="cart-count" style="font-size:14px;color:#b10e16">(0 items)</span></h2>
+  <div id="cart-items"><p class="subnote">Your cart is empty. Add your favourite food from the menu.</p></div>
+  <div class="total"><span>Total</span><span id="cart-total">₹0</span></div>
+ </section>
+
+ <section class="checkout">
+  <h2 style="margin:0 0 5px">📲 Send Order on WhatsApp</h2>
+  <p class="hint">Fill in your details. Your selected items and total will be sent to 7 Cheese Pizza on WhatsApp. The restaurant will confirm availability, delivery and final order.</p>
+  <label for="custname">Your name *</label><input id="custname" placeholder="Enter your name" autocomplete="name">
+  <label for="phone">Your mobile number *</label><input id="phone" type="tel" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel">
+  <label for="ordertype">Order type *</label>
+  <select id="ordertype"><option value="Home Delivery">Home Delivery</option><option value="Take Away / Pickup">Take Away / Pickup</option><option value="Dine In">Dine In</option><option value="Party Order Enquiry">Party Order Enquiry</option></select>
+  <div id="address-wrap"><label for="address">Delivery address *</label><textarea id="address" rows="3" placeholder="House / area / landmark in Almora"></textarea></div>
+  <label for="note">Special instructions (optional)</label><textarea id="note" rows="2" placeholder="Example: less spicy, extra cheese..."></textarea>
+  <button class="btn green" style="width:100%;margin-top:13px;font-size:16px" onclick="sendOrder()">Send Order to WhatsApp – 8272058895</button>
+  <p class="hint">No online payment is collected on this page. Your WhatsApp message is an order request, not a confirmed booking.</p>
+ </section>
+
+ <h2 class="section-title" id="offers">🎉 Offers & Combos</h2>
+ <div class="menucard"><img class="offerimage" src="offers-and-brand.png" alt="7 Cheese Pizza offers and combos"></div><div class="featurebox"><strong>🎉 Check current offers before ordering</strong><p>Offer availability, eligible sizes and terms are confirmed by the restaurant. Tap below to ask us about today’s offer.</p><a class="btn green" href="https://wa.me/918272058895?text=Hi%207%20Cheese%20Pizza%2C%20please%20share%20today%E2%80%99s%20offers." target="_blank" rel="noopener">Ask for Today’s Offers on WhatsApp</a></div>
+ <h2 class="section-title" id="gallery">📸 Fresh from Our Kitchen</h2>
+ <p class="subnote">A glimpse of pizzas prepared at 7 Cheese Pizza. Actual serving and toppings may vary slightly by order.</p>
+ <div class="gallery">
+  <img src="real-pizza-01.jpg" alt="Cheesy pizza prepared at 7 Cheese Pizza" loading="lazy">
+  <img src="real-pizza-02.jpg" alt="Cheese pizza with vegetable toppings" loading="lazy">
+  <img src="real-pizza-03.jpg" alt="Corn and cheese pizza" loading="lazy">
+  <img src="real-pizza-04.jpg" alt="Loaded pizza with olives and vegetables" loading="lazy">
+ </div>
+ <h2 class="section-title" id="party">🎂 Birthday, School & Party Orders</h2>
+ <div class="featurebox">
+  <p><strong>Planning a birthday, school event or get-together?</strong></p>
+  <p>Send us your event date, guest count and preferred items. We will confirm menu options, availability and pricing on WhatsApp.</p>
+  <label for="partydate" style="display:block;font-weight:800;font-size:13px;margin:10px 0 5px">Event date</label>
+  <input id="partydate" type="date">
+  <label for="partyguests" style="display:block;font-weight:800;font-size:13px;margin:10px 0 5px">Approx. number of guests</label>
+  <input id="partyguests" type="number" min="1" placeholder="e.g. 25">
+  <label for="partytype" style="display:block;font-weight:800;font-size:13px;margin:10px 0 5px">Event type</label>
+  <select id="partytype"><option>Birthday Party</option><option>School / College Event</option><option>Office / Team Party</option><option>Family Get-together</option><option>Other Event</option></select>
+  <label for="partynote" style="display:block;font-weight:800;font-size:13px;margin:10px 0 5px">Your name and requirements</label>
+  <textarea id="partynote" rows="2" placeholder="Name, contact number, food preferences or other details"></textarea>
+  <button class="btn green" style="width:100%;margin-top:12px" onclick="sendPartyEnquiry()">Send Party Enquiry on WhatsApp</button>
+ </div>
+ <h2 class="section-title">📋 Full Printed Menu</h2>
+ <p class="subnote">Open the original menu image if you want to zoom in and check every item.</p>
+ <div class="menucard"><img class="menuimage" src="full-menu.png" alt="Complete 7 Cheese Pizza menu and prices"></div>
+ <div class="btnrow" style="margin-top:12px">
+  <a class="btn yellow" href="full-menu.png" target="_blank">Open Menu Full Screen</a>
+  <a class="btn dark" href="offers-and-brand.png" target="_blank">View Offers Full Screen</a>
+ </div>
+
+ <h2 class="section-title" id="reviews">⭐ Google Reviews</h2>
+ <div class="btnrow">
+  <a class="btn yellow" href="https://share.google/mEuqNdmMuL0Pulpcy" target="_blank" rel="noopener">Read Google Reviews</a>
+  <a class="btn dark" href="https://share.google/mEuqNdmMuL0Pulpcy" target="_blank" rel="noopener">Open Google Business Profile</a>
+ </div>
+ <div class="featurebox"><strong>Enjoyed your food?</strong><p>Your honest feedback helps our local business improve. Share your experience on Google.</p><a class="btn yellow" href="https://share.google/mEuqNdmMuL0Pulpcy" target="_blank" rel="noopener">Write a Google Review</a></div>
+ <h2 class="section-title" id="contact">📍 Visit or Call Us</h2>
+ <div class="info">
+  <strong>7 Cheese Pizza, Almora</strong><br>
+  LR Shah Road, near Vishal Mega Mart, Almora<br>
+  WhatsApp Orders: <a href="https://wa.me/918272058895">8272058895</a><br>
+  Call: <a href="tel:+918272058895">8272058895</a> / <a href="tel:+918272058891">8272058891</a><br>
+  Delivery: Minimum order ₹250 for delivery up to 3 km (as shown on supplied poster). For areas beyond 3 km, please contact us to confirm availability and delivery charges.
+ </div>
+ <div class="btnrow" style="margin-top:12px">
+  <a class="btn yellow" href="https://www.google.com/maps/search/?api=1&query=7%20Cheese%20Pizza%2C%20LR%20Shah%20Road%2C%20near%20Vishal%20Mega%20Mart%2C%20Almora" target="_blank" rel="noopener">Get Directions</a>
+  <a class="btn green" href="https://wa.me/918272058895" target="_blank" rel="noopener">WhatsApp Us</a>
+ </div>
+</main>
+<div class="bottomnav"><a href="#menu">🍕 Browse Menu</a><a href="#order">🛒 View Cart & Order</a></div>
+<footer>© 7 Cheese Pizza Almora • Menu prices are shown as supplied. Please confirm availability with the restaurant.</footer>
+
+<script>
+const data = [
+ {cat:"Veg Pizzas",name:"Margherita",desc:"Pizza Sauce & Cheese",prices:{Regular:90,Medium:190,Large:340}},
+ {cat:"Veg Pizzas",name:"Corn Cheese Pizza",desc:"Cheese & Corn",prices:{Regular:100,Medium:200,Large:350}},
+ {cat:"Classic Veg",name:"Tandoori Veg",desc:"Tandoori Sauce, Golden Corn, Capsicum, Paneer",prices:{Regular:170,Medium:340,Large:510}},
+ {cat:"Classic Veg",name:"Paneer Pizza",desc:"Onion, Capsicum, Paneer",prices:{Regular:170,Medium:340,Large:510}},
+ {cat:"Classic Veg",name:"Green Veggie Pizza",desc:"Capsicum, Sweet Chilli, Onion, Coriander",prices:{Regular:170,Medium:340,Large:510}},
+ {cat:"Spicy Corner",name:"Spicy Tango",desc:"Golden Corn, Red Paprika, Jalapeno, Olives",prices:{Regular:220,Medium:410,Large:590}},
+ {cat:"Spicy Corner",name:"Mexican Salsa",desc:"Mexican Sauce, Capsicum, Jalapeno, Red Paprika, Onion",prices:{Regular:220,Medium:410,Large:590}},
+ {cat:"Spicy Corner",name:"Schezwan Pizza",desc:"Schezwan Sauce, Onion, Jalapeno, Capsicum, Green Chilli",prices:{Regular:220,Medium:410,Large:590}},
+ {cat:"Veg Special",name:"Makhni Pizza",desc:"Makhni Sauce, Onion, Capsicum, Matar, Paneer",prices:{Regular:250,Medium:450,Large:650}},
+ {cat:"Veg Special",name:"Farm House Pizza",desc:"Onion, Capsicum, Mushroom, Tomato",prices:{Regular:250,Medium:450,Large:650}},
+ {cat:"Veg Special",name:"Kumaon Special",desc:"Capsicum, Onion, Mushroom, Golden Corn & Paneer",prices:{Regular:250,Medium:450,Large:650}},
+ {cat:"Veg Special",name:"7 Cheese Special",desc:"Black Olive, Onion, Capsicum, Mushroom, Tomato, Golden Corn, Jalapeno, Extra Cheese",prices:{Regular:250,Medium:450,Large:650}},
+ {cat:"Veg Special",name:"Double Daker",desc:"Veg special pizza",prices:{Regular:250,Medium:450,Large:650}},
+ {cat:"Non-Veg Pizzas",name:"Barbeque Chicken",desc:"Cheese & Barbeque Chicken",prices:{Regular:150,Medium:310,Large:470}},
+ {cat:"Non-Veg Pizzas",name:"Chicken Love Spicy",desc:"Cheese & Spicy Chicken",prices:{Regular:150,Medium:310,Large:470}},
+ {cat:"Classic Non-Veg",name:"Chicken Tikka",desc:"Onion, Capsicum, Chicken Tikka",prices:{Regular:220,Medium:400,Large:580}},
+ {cat:"Classic Non-Veg",name:"Tandoori Chicken",desc:"Tandoori Sauce, Tandoori Chicken, Onion, Capsicum",prices:{Regular:220,Medium:400,Large:580}},
+ {cat:"Classic Non-Veg",name:"Chicken Salami",desc:"Onion, Salami Chicken",prices:{Regular:220,Medium:400,Large:580}},
+ {cat:"Non-Veg Spicy",name:"Mexican Barbeque",desc:"Mexican Sauce, Red Paprika, Barbeque Chicken Tikka, Onion",prices:{Regular:270,Medium:400,Large:670}},
+ {cat:"Non-Veg Spicy",name:"Peri-Peri Chicken",desc:"Peri-Peri Chicken & Red Paprika",prices:{Regular:270,Medium:460,Large:670}},
+ {cat:"Non-Veg Spicy",name:"Schezwan Chicken",desc:"Schezwan Sauce, Capsicum, Green Chilli, Schezwan Chicken",prices:{Regular:270,Medium:460,Large:670}},
+ {cat:"Non-Veg Spicy",name:"Hot Hippy",desc:"Spicy Chicken, Onion, Jalapeno, Red Paprika, Barbeque",prices:{Regular:270,Medium:460,Large:670}},
+ {cat:"Non-Veg Special",name:"Chicken Seekh Kabab Pizza",desc:"Schezwan Sauce, Onion, Paneer, Seekh Kabab, Chicken Tikka",prices:{Regular:300,Medium:500,Large:690}},
+ {cat:"Non-Veg Special",name:"Mutton Mughlai Seekh Kabab",desc:"Mutton Seekh, Onion, Capsicum, Makhni Gravy, Seekh Kabab",prices:{Regular:300,Medium:500,Large:690}},
+ {cat:"Non-Veg Special",name:"Chicken Supreme",desc:"Black Soliso, Onion, Capsicum, Mushroom, Barbeque Chicken, Chicken Tikka",prices:{Regular:300,Medium:500,Large:690}},
+ {cat:"Non-Veg Special",name:"Makhani Chicken Paradise",desc:"Makhani Sauce, Onion, Chicken Tikka, Peri-Peri Chicken, Onion, Red Paprika",prices:{Regular:300,Medium:500,Large:690}},
+ {cat:"Non-Veg Special",name:"Chicken Golden Delight",desc:"Barbeque Chicken, Peri-Peri Chicken Tikka & Salami Chicken",prices:{Regular:300,Medium:500,Large:690}},
+ {cat:"Pan Pizzas",name:"Pan Onion",desc:"Veg pan pizza",prices:{Regular:70}},
+ {cat:"Pan Pizzas",name:"Pan Capsicum",desc:"Veg pan pizza",prices:{Regular:70}},
+ {cat:"Pan Pizzas",name:"Pan Paneer",desc:"Veg pan pizza",prices:{Regular:80}},
+ {cat:"Pan Pizzas",name:"Pan Barbeque",desc:"Non-veg pan pizza",prices:{Regular:110}},
+ {cat:"Pan Pizzas",name:"Pan Tandoori",desc:"Non-veg pan pizza",prices:{Regular:110}},
+ {cat:"Crispy Chicken",name:"Hot Chicken Wings",desc:"",prices:{Regular:120,Large:220}},
+ {cat:"Crispy Chicken",name:"Boneless Fried Chicken",desc:"6 pieces",prices:{Regular:150}},
+ {cat:"Crispy Chicken",name:"Chicken Nuggets",desc:"6 pieces",prices:{Regular:120}},
+ {cat:"Combos",name:"Combo for 1 – Classic Veg",desc:"Regular Classic Veg + French Fries + Cold Drink 330ml",prices:{Regular:250}},
+ {cat:"Combos",name:"Combo for 1 – Classic Non-Veg",desc:"Regular Classic Non-Veg + French Fries + Cold Drink 330ml",prices:{Regular:290}},
+ {cat:"Combos",name:"Combo for 2 – Classic Veg",desc:"Medium Classic Veg + Garlic Bread + French Fries + Cold Drink 750ml",prices:{Regular:500}},
+ {cat:"Combos",name:"Combo for 2 – Classic Non-Veg",desc:"Medium Classic Non-Veg + Garlic Bread + French Fries + Cold Drink 750ml",prices:{Regular:560}},
+ {cat:"Combos",name:"Combo for 3 – Classic Veg",desc:"Large Classic Veg + 2 French Fries + 2 Chocolava",prices:{Regular:690}},
+ {cat:"Combos",name:"Combo for 3 – Classic Non-Veg",desc:"Large Classic Non-Veg + 2 French Fries + 2 Chocolava",prices:{Regular:740}},
+ {cat:"Veg Starters",name:"Spicy Cheese Pockets",desc:"",prices:{Regular:95}},
+ {cat:"Veg Starters",name:"Cheese Zingy Parcel",desc:"",prices:{Regular:80}},
+ {cat:"Veg Starters",name:"Stuffed Garlics",desc:"",prices:{Regular:110}},
+ {cat:"Veg Starters",name:"Plain Garlic with Dip",desc:"",prices:{Regular:100}},
+ {cat:"Veg Starters",name:"Fries Peri Peri",desc:"",prices:{Regular:90}},
+ {cat:"Veg Starters",name:"Fries Plain Salted",desc:"",prices:{Regular:90}},
+ {cat:"Veg Starters",name:"Pasta (White / Red)",desc:"",prices:{Regular:100}},
+ {cat:"Veg Starters",name:"Pasta Mix",desc:"",prices:{Regular:110}},
+ {cat:"Non-Veg Starters",name:"Chicken Tikka Stuffed Garlic",desc:"",prices:{Regular:130}},
+ {cat:"Non-Veg Starters",name:"Spicy Cheese Pockets",desc:"",prices:{Regular:110}},
+ {cat:"Non-Veg Starters",name:"Cheese Zingy Parcel",desc:"",prices:{Regular:100}},
+ {cat:"Non-Veg Starters",name:"Pasta (White / Red)",desc:"",prices:{Regular:120}},
+ {cat:"Non-Veg Starters",name:"Pasta Mix",desc:"",prices:{Regular:130}},
+ {cat:"Wraps",name:"Veg Wrap",desc:"",prices:{Regular:80}},
+ {cat:"Wraps",name:"Paneer Tikka Wrap",desc:"",prices:{Regular:90}},
+ {cat:"Wraps",name:"Chicken Tikka Wrap",desc:"",prices:{Regular:100}},
+ {cat:"Burgers",name:"Plain Burger – Veg",desc:"",prices:{Regular:50}},
+ {cat:"Burgers",name:"Plain Burger – Non-Veg",desc:"",prices:{Regular:70}},
+ {cat:"Burgers",name:"Premium Cheese Burger – Veg",desc:"",prices:{Regular:70}},
+ {cat:"Burgers",name:"Premium Cheese Burger – Non-Veg",desc:"",prices:{Regular:80}},
+ {cat:"Burgers",name:"Premium Mexican Burger – Veg",desc:"",prices:{Regular:80}},
+ {cat:"Burgers",name:"Premium Mexican Burger – Non-Veg",desc:"",prices:{Regular:90}},
+ {cat:"Burgers",name:"Spicy Cheese Burger – Veg",desc:"",prices:{Regular:80}},
+ {cat:"Burgers",name:"Spicy Cheese Burger – Non-Veg",desc:"",prices:{Regular:90}},
+ {cat:"Shakes & Drinks",name:"Strawberry Shake",desc:"",prices:{Regular:55,Large:95}},
+ {cat:"Shakes & Drinks",name:"Butterscotch Shake",desc:"",prices:{Regular:55,Large:95}},
+ {cat:"Shakes & Drinks",name:"Chocolate Shake",desc:"",prices:{Regular:55,Large:95}},
+ {cat:"Shakes & Drinks",name:"Manjeet Shake",desc:"",prices:{Regular:55,Large:95}},
+ {cat:"Shakes & Drinks",name:"Vanilla Shake",desc:"",prices:{Regular:55,Large:95}},
+ {cat:"Shakes & Drinks",name:"Oreo Shake",desc:"",prices:{Regular:55,Large:95}},
+ {cat:"Shakes & Drinks",name:"Cold Coffee",desc:"",prices:{Regular:80}},
+ {cat:"Shakes & Drinks",name:"Hot Coffee",desc:"",prices:{Regular:80}},
+ {cat:"Shakes & Drinks",name:"Hot Tea",desc:"",prices:{Regular:20}},
+ {cat:"Mocktails",name:"Green Apple Mojito",desc:"",prices:{Regular:110}},
+ {cat:"Mocktails",name:"Watermelon Mojito",desc:"",prices:{Regular:110}},
+ {cat:"Mocktails",name:"Paan Mojito",desc:"",prices:{Regular:110}},
+ {cat:"Mocktails",name:"Blue Lagoon Mojito",desc:"",prices:{Regular:110}},
+ {cat:"Mocktails",name:"Mojito Mint",desc:"",prices:{Regular:110}},
+ {cat:"Mocktails",name:"Fresh Lime Soda",desc:"",prices:{Regular:100}},
+ {cat:"Mocktails",name:"Fresh Lime Water",desc:"",prices:{Regular:100}},
+ {cat:"Desserts",name:"Chocolava",desc:"",prices:{Regular:75}},
+ {cat:"Desserts",name:"Cheese Burst Crust",desc:"Regular ₹60 • Medium ₹100 • Large ₹130",prices:{Regular:60,Medium:100,Large:130}},
+ {cat:"Desserts",name:"Extra Cheese",desc:"Regular ₹50 • Medium ₹80 • Large ₹120",prices:{Regular:50,Medium:80,Large:120}},
+ {cat:"Desserts",name:"Pizza Toppings – Veg",desc:"Regular ₹25 • Medium ₹35 • Large ₹45",prices:{Regular:25,Medium:35,Large:45}},
+ {cat:"Desserts",name:"Pizza Toppings – Non-Veg",desc:"Regular ₹40 • Medium ₹50 • Large ₹70",prices:{Regular:40,Medium:50,Large:70}},
+ {cat:"Dips",name:"Hot Garlic Dip",desc:"",prices:{Regular:30}},
+ {cat:"Dips",name:"Cheese Dip",desc:"",prices:{Regular:30}},
+ {cat:"Dips",name:"Schezwan Dip",desc:"",prices:{Regular:30}},
+ {cat:"Dips",name:"Honey Mustard Dip",desc:"",prices:{Regular:30}}
+];
+let category="All", cart=[];
+const cats=["All",...new Set(data.map(x=>x.cat))];
+const catsEl=document.getElementById("categories");
+cats.forEach(c=>{const b=document.createElement("button");b.className="cat"+(c==="All"?" active":"");b.textContent=c;b.onclick=()=>{category=c;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x.textContent===c));renderProducts()};catsEl.appendChild(b)});
+function money(n){return "₹"+n}
+
+function foodPhoto(p){
+ const n=p.name.toLowerCase();
+ // Exact pizza photo matches based on the printed menu ingredients.
+ const pizza={
+ "margherita":"pizza-01.jpg",
+ "corn cheese pizza":"pizza-02.jpg",
+ "tandoori veg":"pizza-03.jpg",
+ "paneer pizza":"pizza-04.jpg",
+ "green veggie pizza":"pizza-05.jpg",
+ "spicy tango":"pizza-07.jpg",
+ "mexican salsa":"pizza-05.jpg",
+ "schezwan pizza":"pizza-05.jpg",
+ "makhni pizza":"pizza-04.jpg",
+ "farm house pizza":"pizza-06.jpg",
+ "kumaon special":"pizza-03.jpg",
+ "7 cheese special":"pizza-07.jpg",
+ "double daker":"pizza-07.jpg",
+ "barbeque chicken":"pizza-08.jpg",
+ "chicken love spicy":"pizza-08.jpg",
+ "chicken tikka":"pizza-08.jpg",
+ "tandoori chicken":"pizza-08.jpg",
+ "chicken salami":"pizza-08.jpg",
+ "mexican barbeque":"pizza-08.jpg",
+ "peri-peri chicken":"pizza-08.jpg",
+ "schezwan chicken":"pizza-08.jpg",
+ "hot hippy":"pizza-08.jpg",
+ "chicken seekh kabab pizza":"pizza-08.jpg",
+ "mutton mughlai seekh kabab":"pizza-08.jpg",
+ "chicken supreme":"pizza-08.jpg",
+ "makhani chicken paradise":"pizza-08.jpg",
+ "chicken golden delight":"pizza-08.jpg",
+ "pan onion":"pizza-01.jpg","pan capsicum":"pizza-05.jpg",
+ "pan paneer":"pizza-04.jpg","pan barbeque":"pizza-08.jpg","pan tandoori":"pizza-08.jpg"
+ };
+ if(pizza[n]) return pizza[n];
+ // Other menu sections retain their own illustrative food photography.
+ const c=p.cat.toLowerCase();
+ if(c.includes("crispy chicken")||n.includes("chicken")) return "food-05.jpg";
+ if(n.includes("fries")) return "food-06.jpg";
+ if(n.includes("garlic")||n.includes("cheese pocket")||n.includes("parcel")) return "food-07.jpg";
+ if(n.includes("pasta")) return "food-08.jpg";
+ if(c.includes("burger")||n.includes("burger")) return "food-10.jpg";
+ if(c.includes("shake")||n.includes("coffee")||n.includes("tea")) return "food-11.jpg";
+ if(c.includes("mocktail")||n.includes("lime")||n.includes("mojito")) return "food-12.jpg";
+ if(c.includes("wrap")) return "food-10.jpg";
+ if(c.includes("combo")) return "food-01.jpg";
+ if(c.includes("dessert")) return "food-11.jpg";
+ if(c.includes("dip")) return "food-07.jpg";
+ return "food-01.jpg";
+}
+function sendPartyEnquiry(){
+ const date=document.getElementById("partydate").value;
+ const guests=document.getElementById("partyguests").value;
+ const type=document.getElementById("partytype").value;
+ const note=document.getElementById("partynote").value.trim();
+ if(!guests || Number(guests)<1){alert("Please enter the approximate number of guests.");return;}
+ const msg="Hello 7 Cheese Pizza! I want to enquire about a party order.%0A%0AEvent: "+encodeURIComponent(type)+"%0ADate: "+encodeURIComponent(date||"Not decided")+"%0AGuests: "+encodeURIComponent(guests)+"%0ADetails: "+encodeURIComponent(note||"Please share available options and pricing.");
+ window.open("https://wa.me/918272058895?text="+msg,"_blank");
+}
+function renderProducts(){
+ const root=document.getElementById("products");root.innerHTML="";
+ data.forEach((p,i)=>{if(category!=="All"&&p.cat!==category)return;
+  const card=document.createElement("article");card.className="product";
+  const photo=document.createElement("img");photo.className="product-photo";photo.src=foodPhoto(p);photo.alt=p.name+" food photo";photo.loading="lazy";card.appendChild(photo);
+  const title=document.createElement("h3");title.textContent=p.name;card.appendChild(title);
+  if(p.desc){const d=document.createElement("small");d.textContent=p.desc;card.appendChild(d)}
+  const sizes=Object.keys(p.prices);const sel=document.createElement("select");sel.setAttribute("aria-label","Choose size for "+p.name);
+  sizes.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=(s==="Regular"&&sizes.length===1?"Standard":s)+" – "+money(p.prices[s]);sel.appendChild(o)});
+  card.appendChild(sel);
+  const foot=document.createElement("div");foot.className="product-foot";
+  const price=document.createElement("span");price.className="price";price.textContent=money(p.prices[sizes[0]]);sel.onchange=()=>price.textContent=money(p.prices[sel.value]);foot.append(price);
+  const add=document.createElement("button");add.className="add";add.textContent="ADD +";add.onclick=()=>addToCart(i,sel.value);foot.append(add);card.append(foot);root.append(card);
+ });
+}
+function addToCart(i,size){const p=data[i],key=i+"-"+size;const old=cart.find(x=>x.key===key);if(old)old.qty++;else cart.push({key,i,size,qty:1});renderCart();document.getElementById("order").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function renderCart(){
+ const root=document.getElementById("cart-items");root.innerHTML="";let total=0,count=0;
+ if(!cart.length)root.innerHTML='<p class="subnote">Your cart is empty. Add your favourite food from the menu.</p>';
+ cart.forEach(x=>{const p=data[x.i],price=p.prices[x.size],line=price*x.qty;total+=line;count+=x.qty;
+  const row=document.createElement("div");row.className="cartline";
+  const left=document.createElement("div");const strong=document.createElement("strong");strong.textContent=p.name;const small=document.createElement("small");small.textContent=x.size+" • "+money(price)+" each";left.append(strong,small);
+  const right=document.createElement("div");right.style.textAlign="right";const val=document.createElement("strong");val.textContent=money(line);const step=document.createElement("div");step.className="stepper";
+  const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>{x.qty--;if(x.qty<=0)cart=cart.filter(y=>y.key!==x.key);renderCart()};
+  const q=document.createElement("span");q.textContent=x.qty;
+  const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>{x.qty++;renderCart()};
+  step.append(minus,q,plus);right.append(val,step);row.append(left,right);root.append(row);
+ });
+ document.getElementById("cart-total").textContent=money(total);document.getElementById("cart-count").textContent="("+count+" items)";
+}
+document.getElementById("ordertype").onchange=e=>{document.getElementById("address-wrap").classList.toggle("hidden",e.target.value!=="Home Delivery")};
+function sendOrder(){
+ if(!cart.length){alert("Please add at least one item to your cart.");return}
+ const name=document.getElementById("custname").value.trim(),phone=document.getElementById("phone").value.trim(),type=document.getElementById("ordertype").value,address=document.getElementById("address").value.trim(),note=document.getElementById("note").value.trim();
+ if(!name||!phone){alert("Please enter your name and mobile number.");return}
+ if(!/^[0-9+\-\s]{10,15}$/.test(phone)){alert("Please enter a valid mobile number.");return}
+ if(type==="Home Delivery"&&!address){alert("Please enter your delivery address.");return}
+ const total=cart.reduce((s,x)=>s+data[x.i].prices[x.size]*x.qty,0);
+ let msg="🍕 *NEW ORDER – 7 CHEESE PIZZA ALMORA*%0A";
+ msg+="%0A*Customer:* "+encodeURIComponent(name)+"%0A*Mobile:* "+encodeURIComponent(phone)+"%0A*Order Type:* "+encodeURIComponent(type);
+ if(type==="Home Delivery")msg+="%0A*Delivery Address:* "+encodeURIComponent(address);
+ msg+="%0A%0A*ORDER DETAILS*";
+ cart.forEach(x=>{const p=data[x.i];msg+="%0A• "+encodeURIComponent(p.name+" ("+x.size+") × "+x.qty+" = ₹"+(p.prices[x.size]*x.qty))});
+ msg+="%0A%0A*Item Total: ₹"+total+"*";
+ msg+="%0A*Note:* "+encodeURIComponent(note||"None");
+ msg+="%0A%0APlease confirm availability, delivery charges and final total. Thank you!";
+ window.open("https://wa.me/918272058895?text="+msg,"_blank");
+}
+renderProducts();renderCart();
+</script>
+</body>
+</html>
