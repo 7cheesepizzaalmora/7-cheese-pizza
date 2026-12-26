@@ -132,10 +132,31 @@ footer{text-align:center;padding:18px 5px;color:#706858;font-size:12px}
  </div>
 </main>
 <div class="bottomnav"><a href="#menu">🍕 Browse Menu</a><a href="#order">🛒 View Cart & Order</a></div>
-<footer>© 7 Cheese Pizza Almora • Menu prices are shown as supplied. Please confirm availability with the restaurant.</footer>
+<footer>© 7 Cheese Pizza Almora • Menu prices are shown as supplied. Please confirm availability with the restaurant.<br><a href="#admin" id="admin-entry" style="display:inline-block;margin-top:12px;color:#706858;text-decoration:none;font-size:11px">Admin Login</a></footer>
+<section id="admin-panel" class="hidden" style="max-width:900px;margin:20px auto 110px;padding:14px;background:#fff;border:2px solid #171717;border-radius:16px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:4px 0">7 Cheese Pizza – Admin</h2><button class="add" id="admin-close">Close</button></div>
+ <div id="admin-login-box"><p>Admin login से Menu और कीमतें बदलें।</p><label style="display:block;font-weight:bold;margin:8px 0 4px">Email</label><input id="admin-email" type="email" autocomplete="username" placeholder="Admin email"><label style="display:block;font-weight:bold;margin:8px 0 4px">Password</label><input id="admin-password" type="password" autocomplete="current-password" placeholder="Admin password"><button class="btn green" id="admin-login" style="width:100%;margin-top:12px">Login</button><p id="admin-login-msg" class="subnote"></p></div>
+ <div id="admin-workspace" class="hidden">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="btn dark" id="admin-new">+ Add item</button><button class="btn yellow" id="admin-import">Import current menu</button><button class="btn" id="admin-logout">Logout</button></div>
+  <p class="subnote">पहली बार खाली database में मौजूदा वेबसाइट का menu लाने के लिए “Import current menu” दबाएँ। उसके बाद बदलाव यहीं से करें।</p>
+  <div id="admin-status" class="subnote"></div>
+  <div id="admin-items" style="display:grid;gap:8px;margin:12px 0"></div>
+  <form id="admin-form" class="hidden" style="border:1px solid #ddd;padding:12px;border-radius:12px">
+   <h3 id="admin-form-title">Add menu item</h3><input id="edit-id" type="hidden">
+   <label style="display:block;font-weight:bold;margin:8px 0 4px">Item name</label><input id="edit-name" required>
+   <label style="display:block;font-weight:bold;margin:8px 0 4px">Category</label><input id="edit-category" required placeholder="Veg Pizzas">
+   <label style="display:block;font-weight:bold;margin:8px 0 4px">Description</label><textarea id="edit-description" rows="2"></textarea>
+   <label style="display:block;font-weight:bold;margin:8px 0 4px">Sizes and prices (one per line: Regular=100)</label><textarea id="edit-sizes" rows="4" placeholder="Regular=100&#10;Medium=200&#10;Large=300" required></textarea>
+   <label style="display:block;font-weight:bold;margin:8px 0 4px">Photo URL (optional)</label><input id="edit-image-url" type="url" placeholder="https://...">
+   <label style="display:block;font-weight:bold;margin:8px 0 4px">Or upload photo from phone</label><input id="edit-image-file" type="file" accept="image/*">
+   <label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input id="edit-available" type="checkbox" checked style="width:auto"> Available on website</label>
+   <div style="display:flex;gap:8px"><button class="btn green" type="submit" style="flex:1">Save item</button><button class="btn dark" type="button" id="admin-cancel">Cancel</button></div>
+  </form>
+ </div>
+</section>
 
 <script>
-const data = [
+let data = [
  {cat:"Veg Pizzas",name:"Margherita",desc:"Pizza Sauce & Cheese",prices:{Regular:90,Medium:190,Large:340}},
  {cat:"Veg Pizzas",name:"Corn Cheese Pizza",desc:"Cheese & Corn",prices:{Regular:100,Medium:200,Large:350}},
  {cat:"Classic Veg",name:"Tandoori Veg",desc:"Tandoori Sauce, Golden Corn, Capsicum, Paneer",prices:{Regular:170,Medium:340,Large:510}},
@@ -294,9 +315,9 @@ function sendPartyEnquiry(){
 }
 function renderProducts(){
  const root=document.getElementById("products");root.innerHTML="";
- data.forEach((p,i)=>{if(category!=="All"&&p.cat!==category)return;
+ data.forEach((p,i)=>{if(p.is_available===false)return;if(category!=="All"&&p.cat!==category)return;
   const card=document.createElement("article");card.className="product";
-  const photo=document.createElement("img");photo.className="product-photo";photo.src=foodPhoto(p);photo.alt=p.name+" food photo";photo.loading="lazy";card.appendChild(photo);
+  const photo=document.createElement("img");photo.className="product-photo";photo.src=p.image_url||foodPhoto(p);photo.alt=p.name+" food photo";photo.loading="lazy";card.appendChild(photo);
   const title=document.createElement("h3");title.textContent=p.name;card.appendChild(title);
   if(p.desc){const d=document.createElement("small");d.textContent=p.desc;card.appendChild(d)}
   const sizes=Object.keys(p.prices);const sel=document.createElement("select");sel.setAttribute("aria-label","Choose size for "+p.name);
@@ -341,6 +362,39 @@ function sendOrder(){
  window.open("https://wa.me/918272058895?text="+msg,"_blank");
 }
 renderProducts();renderCart();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const SUPABASE_URL = 'https://dhafhyetejvyfatfidpm.supabase.co';
+ const SUPABASE_KEY = 'sb_publishable_gPLOAtAlguTqDEXVB1DNRg_m2nhrg_D';
+ const BUCKET = 'Pizza images';
+ const ADMIN_UID = '9f0d18de-6355-4cf5-990e-af05def87a91';
+ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ const $ = id => document.getElementById(id);
+ let dbRows = [];
+ const initialMenu = data.map(p => ({...p, prices:{...p.prices}}));
+ function toRow(p, order=0){ const sizes=p.prices||{}; const vals=Object.values(sizes).map(Number); return {item_name:p.name,category:p.cat,description:p.desc||'',price:vals[0]||0,image_url:p.image_url||'',is_available:p.is_available!==false,sizes,sort_order:order,is_featured:!!p.is_featured}; }
+ function fromRow(r){ let prices=r.sizes&&typeof r.sizes==='object'&&!Array.isArray(r.sizes)?r.sizes:{}; if(!Object.keys(prices).length)prices={Regular:Number(r.price||0)}; return {id:r.id,cat:r.category||'Other',name:r.item_name||'',desc:r.description||'',prices,image_url:r.image_url||'',is_available:r.is_available!==false,is_featured:!!r.is_featured}; }
+ function rebuildCategories(){ const el=$('categories'); el.innerHTML=''; const cats=['All',...new Set(data.map(x=>x.cat))]; cats.forEach(c=>{const b=document.createElement('button');b.className='cat'+(c==='All'?' active':'');b.textContent=c;b.onclick=()=>{category=c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.textContent===c));renderProducts()};el.appendChild(b)}); if(!cats.includes(category))category='All'; }
+ async function loadMenu(){ const {data:rows,error}=await client.from('menu_items').select('*').order('sort_order',{ascending:true}); if(error){console.warn('Menu DB read:',error.message);return false;} dbRows=rows||[]; if(dbRows.length){data=dbRows.map(fromRow);rebuildCategories();renderProducts();renderCart();} return true; }
+ function showAdmin(){ $('admin-panel').classList.remove('hidden'); $('admin-panel').scrollIntoView({behavior:'smooth'}); }
+ $('admin-entry').addEventListener('click',()=>{showAdmin();});
+ $('admin-close').onclick=()=>{$('admin-panel').classList.add('hidden');location.hash='';};
+ $('admin-login').onclick=async()=>{ const email=$('admin-email').value.trim(),password=$('admin-password').value; $('admin-login-msg').textContent='Logging in…'; const {data:res,error}=await client.auth.signInWithPassword({email,password}); if(error){$('admin-login-msg').textContent='Login failed: '+error.message;return;} if(res.user.id!==ADMIN_UID){await client.auth.signOut();$('admin-login-msg').textContent='This account is not the authorized admin.';return;} $('admin-login-box').classList.add('hidden');$('admin-workspace').classList.remove('hidden');$('admin-login-msg').textContent=''; await loadMenu(); renderAdminList(); };
+ $('admin-logout').onclick=async()=>{await client.auth.signOut();$('admin-workspace').classList.add('hidden');$('admin-login-box').classList.remove('hidden');};
+ function status(t){$('admin-status').textContent=t;}
+ function renderAdminList(){ const root=$('admin-items');root.innerHTML=''; if(!dbRows.length){root.innerHTML='<p>Database में अभी menu items नहीं हैं। पहले “Import current menu” दबाएँ।</p>';return;} dbRows.forEach(r=>{const line=document.createElement('div');line.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #ddd;border-radius:10px;padding:9px';const info=document.createElement('div');info.style.minWidth='0';const name=document.createElement('strong');name.textContent=r.item_name;const detail=document.createElement('div');detail.className='subnote';detail.textContent=(r.category||'')+' • ₹'+r.price+' • '+(r.is_available?'Available':'Unavailable');info.append(name,detail);const actions=document.createElement('div');actions.style.cssText='display:flex;gap:5px';const edit=document.createElement('button');edit.className='add';edit.textContent='Edit';edit.onclick=()=>editRow(r);const del=document.createElement('button');del.className='add';del.style.background='#333';del.textContent='Delete';del.onclick=()=>deleteRow(r);actions.append(edit,del);line.append(info,actions);root.append(line);}); }
+ function editRow(r){$('admin-form').classList.remove('hidden');$('admin-form-title').textContent='Edit menu item';$('edit-id').value=r.id;$('edit-name').value=r.item_name;$('edit-category').value=r.category;$('edit-description').value=r.description||'';const sizes=r.sizes&&typeof r.sizes==='object'?r.sizes:{Regular:r.price};$('edit-sizes').value=Object.entries(sizes).map(([k,v])=>k+'='+v).join('\n');$('edit-image-url').value=r.image_url||'';$('edit-image-file').value='';$('edit-available').checked=r.is_available!==false;$('admin-form').scrollIntoView({behavior:'smooth'});}
+ $('admin-new').onclick=()=>{ $('admin-form').classList.remove('hidden');$('admin-form').reset();$('edit-id').value='';$('admin-form-title').textContent='Add menu item';$('edit-available').checked=true; };
+ $('admin-cancel').onclick=()=>{$('admin-form').classList.add('hidden');};
+ async function uploadPhoto(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path='menu/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;const {error}=await client.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||'image/jpeg'});if(error)throw error;return client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;}
+ $('admin-form').onsubmit=async e=>{e.preventDefault();try{status('Saving…');const sizeObj={};$('edit-sizes').value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const i=line.indexOf('=');if(i>0){const k=line.slice(0,i).trim(),v=Number(line.slice(i+1).trim());if(k&&Number.isFinite(v))sizeObj[k]=v;}});if(!Object.keys(sizeObj).length)throw new Error('कम से कम एक size और price लिखें, जैसे Regular=100');let imageUrl=$('edit-image-url').value.trim();const file=$('edit-image-file').files[0];if(file)imageUrl=await uploadPhoto(file);const payload={item_name:$('edit-name').value.trim(),category:$('edit-category').value.trim(),description:$('edit-description').value.trim(),price:Number(Object.values(sizeObj)[0]),sizes:sizeObj,image_url:imageUrl,is_available:$('edit-available').checked};const id=$('edit-id').value;let result;if(id)result=await client.from('menu_items').update(payload).eq('id',id);else result=await client.from('menu_items').insert({...payload,sort_order:dbRows.length+1});if(result.error)throw result.error;$('admin-form').classList.add('hidden');await loadMenu();renderAdminList();status('Saved successfully. Website menu updated.');}catch(err){status('Error: '+err.message);}};
+ async function deleteRow(r){if(!confirm('Delete '+r.item_name+'?'))return;const {error}=await client.from('menu_items').delete().eq('id',r.id);if(error){status('Delete failed: '+error.message);return;}await loadMenu();renderAdminList();status('Item deleted.');}
+ $('admin-import').onclick=async()=>{if(!confirm('Import all current website menu items into database? Existing rows will not be deleted.'))return;status('Importing current menu…');const rows=initialMenu.map((p,i)=>toRow(p,i+1));const {error}=await client.from('menu_items').insert(rows);if(error){status('Import failed: '+error.message);return;}await loadMenu();renderAdminList();status('Current menu imported. You can now edit it here.');};
+ async function init(){ await loadMenu(); if(location.hash==='#admin')showAdmin(); }
+ init();
+})();
 </script>
 </body>
 </html>
