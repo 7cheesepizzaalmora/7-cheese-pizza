@@ -1,0 +1,29 @@
+7 CHEESE PIZZA — ADMIN PANEL SETUP
+
+Admin page: https://YOUR-SITE.netlify.app/admin.html
+Sign in with the Supabase Auth email/password already created.
+
+IMPORTANT: Run the SQL below once in Supabase SQL Editor. It permits public customers to read available menu items, while only the specific admin account can add/edit/delete. The admin UUID below is the one shown in the project's auth.users query.
+
+-- Public menu read
+ drop policy if exists "Public can read available menu" on public.menu_items;
+ create policy "Public can read available menu" on public.menu_items for select to anon, authenticated using (is_available = true);
+
+-- Admin full menu management
+ drop policy if exists "Admin can manage menu" on public.menu_items;
+ create policy "Admin can manage menu" on public.menu_items for all to authenticated
+ using (auth.uid() = '9f0d18de-6355-4cf5-990e-af05def87a91'::uuid)
+ with check (auth.uid() = '9f0d18de-6355-4cf5-990e-af05def87a91'::uuid);
+
+-- Storage: public bucket named exactly Pizza images should already exist.
+-- Public can view images; only admin can upload/update/delete.
+ drop policy if exists "Public view pizza images" on storage.objects;
+ create policy "Public view pizza images" on storage.objects for select to anon, authenticated using (bucket_id = 'Pizza images');
+ drop policy if exists "Admin upload pizza images" on storage.objects;
+ create policy "Admin upload pizza images" on storage.objects for insert to authenticated with check (bucket_id = 'Pizza images' and auth.uid() = '9f0d18de-6355-4cf5-990e-af05def87a91'::uuid);
+ drop policy if exists "Admin update pizza images" on storage.objects;
+ create policy "Admin update pizza images" on storage.objects for update to authenticated using (bucket_id = 'Pizza images' and auth.uid() = '9f0d18de-6355-4cf5-990e-af05def87a91'::uuid) with check (bucket_id = 'Pizza images' and auth.uid() = '9f0d18de-6355-4cf5-990e-af05def87a91'::uuid);
+ drop policy if exists "Admin delete pizza images" on storage.objects;
+ create policy "Admin delete pizza images" on storage.objects for delete to authenticated using (bucket_id = 'Pizza images' and auth.uid() = '9f0d18de-6355-4cf5-990e-af05def87a91'::uuid);
+
+After SQL succeeds, upload ALL files from this folder to the GitHub repository root (not inside another folder). Netlify will redeploy automatically. Open /admin.html to manage menu.
